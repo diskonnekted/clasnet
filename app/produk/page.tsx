@@ -175,24 +175,24 @@ export default async function ProdukPage() {
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-4">
                                 <img 
-                                    src="https://orion.clasnet.co.id/wp-content/uploads/2026/03/orion-ws-600x380.jpg" 
+                                    src="https://www.orionversa.com/wp-content/uploads/2026/04/stasiun-cuaca.png" 
                                     alt="Orion Weather Station" 
                                     className="w-full rounded-2xl shadow-lg object-cover aspect-square"
                                 />
                                 <img 
-                                    src="https://orion.clasnet.co.id/wp-content/uploads/2026/03/orion-landguard-600x406.jpg" 
+                                    src="https://www.orionversa.com/wp-content/uploads/2026/04/landslide-detector.png" 
                                     alt="Orion Landguard" 
                                     className="w-full rounded-2xl shadow-lg object-cover aspect-[4/3]"
                                 />
                             </div>
                             <div className="space-y-4 pt-12">
                                 <img 
-                                    src="https://orion.clasnet.co.id/wp-content/uploads/2026/03/riverguard-600x306.jpg" 
+                                    src="https://www.orionversa.com/wp-content/uploads/2026/04/deteksi-banjir.png" 
                                     alt="Orion Riverguard" 
                                     className="w-full rounded-2xl shadow-lg object-cover aspect-[4/3]"
                                 />
                                 <img 
-                                    src="https://orion.clasnet.co.id/wp-content/uploads/2026/01/5ca2be5b-7367-4738-89f4-1fdc2fb68ab4-scaled-600x338.jpg" 
+                                    src="https://www.orionversa.com/wp-content/uploads/2026/04/command-center.png" 
                                     alt="Orion Command Center" 
                                     className="w-full rounded-2xl shadow-lg object-cover aspect-square"
                                 />
@@ -202,18 +202,18 @@ export default async function ProdukPage() {
                 </div>
             </section>
 
-            {/* Orion Updates */}
+            {/* Orion Versa Produk Unggulan */}
             {orionNews.length > 0 && (
                 <section className="bg-surface py-20 border-t border-border mt-10">
                     <div className="container mx-auto px-4">
                         <div className="text-center mb-12">
-                            <Badge variant="outline" className="border-secondary text-secondary bg-secondary/10 mb-3">Update Terbaru</Badge>
-                            <h2 className="text-3xl font-bold text-primary mb-4">Berita & Rilis Orion CMS</h2>
+                            <Badge variant="outline" className="border-secondary text-secondary bg-secondary/10 mb-3">Integrasi IoT Dan AI</Badge>
+                            <h2 className="text-3xl font-bold text-primary mb-4">Produk Unggulan Orion Versa</h2>
                             <div className="w-20 h-1 bg-secondary mx-auto rounded-full"></div>
                         </div>
 
-                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                            {orionNews.slice(0, 4).map((item, idx) => (
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {orionNews.slice(0, 6).map((item, idx) => (
                                 <a key={idx} href={item.link} target="_blank" rel="noopener noreferrer" className="block group">
                                     <Card className="h-full border-border hover:border-secondary/50 transition-all shadow-sm group-hover:shadow-md">
                                         <div className="aspect-[4/3] overflow-hidden bg-primary/5">

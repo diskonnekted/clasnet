@@ -46,37 +46,36 @@ export interface Arsip {
 
 export async function getPortofolios(page: number = 1): Promise<Portofolio[]> {
     try {
-        const res = await fetch('https://clasnet.co.id/ajax.php', {
-            method: 'POST',
-            body: `page=${page}`,
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
+        const res = await fetch('https://clasnet.id/portofolio/', {
             next: { revalidate: 3600 }
         });
         const html = await res.text();
         const $ = cheerio.load(html);
         const ports: Portofolio[] = [];
 
-        $('.blog-item').each((i, el) => {
+        $('.work-card').each((i, el) => {
             const $el = $(el);
-            let imageStr = $el.find('.blog-img img').attr('src') || '';
-            if (imageStr && imageStr.startsWith('../')) {
-                imageStr = 'https://clasnet.co.id/' + imageStr.replace('../', '');
-            } else if (imageStr && !imageStr.startsWith('http')) {
-                imageStr = 'https://clasnet.co.id/' + imageStr;
+            const title = $el.find('.card-title').text().trim();
+            if (!title) return;
+
+            let imageStr = $el.find('.work-media img').attr('src') || '';
+            if (imageStr && !imageStr.startsWith('http')) {
+                imageStr = 'https://clasnet.id' + (imageStr.startsWith('/') ? '' : '/') + imageStr;
             }
 
             ports.push({
-                title: $el.find('h4').text().trim(),
-                image: proxyImage(imageStr),
-                category: $el.find('.position-absolute').text().trim(),
-                client: $el.find('.p-4 small.me-3').text().trim(),
-                year: $el.find('.p-4 small:not(.me-3)').text().trim(),
-                desc: $el.find('.p-4 p').text().trim(),
+                title,
+                image: proxyImage(imageStr || '/images/Clasnet Group - Logo Fullcolor.png'),
+                category: $el.find('.work-cat').text().trim() || 'Portofolio',
+                client: 'Clasnet Group',
+                year: '',
+                desc: $el.find('.work-body p').text().trim(),
             });
         });
-        return ports;
+
+        const pageSize = 6;
+        const start = (page - 1) * pageSize;
+        return ports.slice(start, start + pageSize);
     } catch (e) {
         console.error("Error fetching portofolio", e);
         return [];
@@ -118,28 +117,31 @@ export async function getKegiatans(page: number = 1): Promise<Kegiatan[]> {
 
 export async function getOrionNews(): Promise<OrionNews[]> {
     try {
-        const res = await fetch('https://orionapp.clasnet.co.id/', {
+        const res = await fetch('https://www.orionversa.com/', {
             next: { revalidate: 3600 }
         });
         const html = await res.text();
         const $ = cheerio.load(html);
         const orions: OrionNews[] = [];
 
-        $('article, .post, .blog-item').each((i, el) => {
+        $('.e-con.e-child').each((i, el) => {
             const $el = $(el);
-            const title = $el.find('h2, h3, h4').first().text().trim();
-            if (!title) return;
+            if ($el.find('.e-con.e-child').length > 0) return;
 
+            const title = $el.find('h2, h3, h4').first().text().trim();
             let imageStr = $el.find('img').first().attr('src') || '';
-            if (imageStr && !imageStr.startsWith('http')) {
-                imageStr = 'https://orionapp.clasnet.co.id/' + imageStr.replace(/^\/?/, '');
+            const desc = $el.find('p').first().text().trim();
+            if (!title || !imageStr || !desc) return;
+
+            if (!imageStr.startsWith('http')) {
+                imageStr = 'https://www.orionversa.com/' + imageStr.replace(/^\/?/, '');
             }
 
             orions.push({
                 title,
-                image: proxyImage(imageStr || '/images/Clasnet Group - Logo Fullcolor.png'),
-                desc: $el.find('p').first().text().trim() || title,
-                link: $el.find('a').first().attr('href') || '#',
+                image: proxyImage(imageStr),
+                desc,
+                link: $el.find('a').first().attr('href') || 'https://www.orionversa.com/',
             });
         });
         return orions;
@@ -272,40 +274,29 @@ export interface CCTVArticle {
 
 export async function getCCTVArticles(): Promise<CCTVArticle[]> {
     try {
-        const res = await fetch('https://cctv.clasnet.id/', {
+        const res = await fetch('https://cctv.clasnet.id/wp-json/wp/v2/posts?_embed&per_page=8', {
             next: { revalidate: 3600 }
         });
-        const html = await res.text();
-        const $ = cheerio.load(html);
-        
-        const results: CCTVArticle[] = [];
-        $('.bdpp-post-grid-content').each((i, el) => {
-            const $el = $(el);
-            const title = $el.find('.bdpp-post-title a').text().trim();
-            if (!title) return;
-            
-            const link = $el.find('.bdpp-post-title a').attr('href') || '#';
-            let image = $el.find('.bdpp-post-img-bg img').attr('src') || '';
-            
-            // Handle relative URLs if any
-            if (image && !image.startsWith('http')) {
-                image = 'https://cctv.clasnet.id' + (image.startsWith('/') ? '' : '/') + image;
-            }
-            
-            const date = $el.find('.bdpp-post-date').text().trim();
-            let desc = $el.find('.bdpp-post-desc').text().trim();
-            if (desc.length > 150) desc = desc.substring(0, 150) + '...';
-            
-            results.push({ 
-                title, 
-                image: proxyImage(image || '/images/Clasnet Group - Logo Fullcolor.png'), 
-                date, 
-                desc, 
-                link 
-            });
-        });
-        
-        return results;
+        const posts = await res.json();
+        if (!Array.isArray(posts)) return [];
+
+        return posts.map((post: any) => {
+            const title = cheerio.load(post.title?.rendered || '').text().trim();
+            const rawDesc = cheerio.load(post.excerpt?.rendered || '').text().trim();
+            const desc = rawDesc.length > 150 ? rawDesc.substring(0, 150) + '...' : rawDesc;
+            const image = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || '/images/Clasnet Group - Logo Fullcolor.png';
+            const date = post.date
+                ? new Date(post.date).toLocaleDateString('id-ID', { year: 'numeric', month: 'short', day: 'numeric' })
+                : '';
+
+            return {
+                title,
+                image: proxyImage(image),
+                date,
+                desc,
+                link: post.link || 'https://cctv.clasnet.id/',
+            };
+        }).filter((item: CCTVArticle) => Boolean(item.title));
     } catch (e) {
         console.error("Error fetching CCTV articles", e);
         return [];
