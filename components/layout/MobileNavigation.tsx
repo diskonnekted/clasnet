@@ -64,36 +64,24 @@ export function MobileNavigation() {
         lainnya: "Lainnya",
     };
 
-    // Main 5-item bottom navigation
+    // Main 4-item bottom navigation
     const mainNavItems = [
         { href: "/", label: translations.navigation.beranda, icon: Home },
-        { href: "/berita", label: translations.navigation.berita, icon: Newspaper },
-        {
-            href: "https://pondokrejo.sleman-desa.id/layanan-mandiri",
-            label: translations.navigation.layanan,
-            icon: FileText,
-            external: true,
-        },
-        {
-            href: "https://pondokrejo.sleman-desa.id/index.php/pengaduan",
-            label: translations.navigation.pengaduan,
-            icon: MessageSquare,
-            external: true,
-        },
+        { href: "/layanan", label: translations.navigation.layanan, icon: FileText },
+        { href: "/produk", label: "Produk", icon: Monitor },
+        { href: "/cctv", label: "CCTV", icon: Video },
     ];
 
     // Main navigation items for mobile sidebar (in same order as desktop)
     const mainSidebarNavItems = [
-        { href: "/pemerintahan", label: translations.navigation.pemerintahan, icon: Landmark },
-        { href: "/informasi", label: translations.navigation.informasi, icon: Info },
-        { href: "/statistik", label: "Statistik", icon: BarChart3 },
-        { href: "/ppid", label: "PPID", icon: FileCheck },
-        { href: "/idm", label: "IDM", icon: FileText },
-        { href: "/sdgs", label: "SDGs", icon: Globe },
-        { href: "/iot", label: "IoT", icon: Monitor },
+        { href: "/profil", label: "Profil", icon: Landmark },
+        { href: "/layanan", label: translations.navigation.layanan, icon: FileText },
+        { href: "/produk", label: "Produk", icon: Monitor },
+        { href: "/inovasi", label: "Inovasi", icon: Globe },
+        { href: "/portofolio", label: "Portofolio", icon: Newspaper },
         { href: "/cctv", label: "CCTV", icon: Video },
         { href: "/csr", label: "CSR", icon: Heart },
-        { href: "https://pondokrejo.sleman-desa.id/index.php/pengaduan", label: translations.navigation.pengaduan, icon: MessageSquare, external: true },
+        { href: "/kontak", label: "Kontak", icon: MessageSquare },
     ];
 
     // Additional items for sidebar
@@ -292,17 +280,15 @@ export function MobileNavigation() {
                                         )}
                                     </Link>
 
-                                    <a
+                                    <Link
                                         key="/layanan"
-                                        href="https://pondokrejo.sleman-desa.id/layanan-mandiri"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
+                                        href="/layanan"
                                         onClick={() => setIsSidebarOpen(false)}
                                         className="flex items-center gap-3 px-3 py-3 text-sm rounded-md transition-all duration-200 mb-1 cursor-pointer hover:bg-accent hover:text-accent-foreground"
                                     >
                                         <FileText className="h-5 w-5 shrink-0 text-primary" />
                                         <span className="truncate">Layanan</span>
-                                    </a>
+                                    </Link>
 
                                     <Link
                                         key="/keuangan"
@@ -418,22 +404,22 @@ export function MobileNavigation() {
                                     </Link>
 
                                     <Link
-                                        key="/berita"
-                                        href="/berita"
+                                        key="/portofolio"
+                                        href="/portofolio"
                                         onClick={() => setIsSidebarOpen(false)}
                                         className={`flex items-center gap-3 px-3 py-3 text-sm rounded-md transition-all duration-200 mb-1 cursor-pointer ${
-                                            isActive("/berita")
+                                            isActive("/portofolio")
                                                 ? "bg-primary text-primary-foreground font-medium"
                                                 : "hover:bg-accent hover:text-accent-foreground"
                                         }`}
                                     >
                                         <Newspaper
                                             className={`h-5 w-5 shrink-0 ${
-                                                isActive("/berita") ? "text-primary-foreground" : "text-primary"
+                                                isActive("/portofolio") ? "text-primary-foreground" : "text-primary"
                                             }`}
                                         />
-                                        <span className="truncate">Berita</span>
-                                        {isActive("/berita") && (
+                                        <span className="truncate">Portofolio</span>
+                                        {isActive("/portofolio") && (
                                             <div className="ml-auto w-2 h-2 bg-current rounded-full" />
                                         )}
                                     </Link>

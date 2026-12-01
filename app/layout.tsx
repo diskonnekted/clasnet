@@ -20,34 +20,84 @@ const geistMono = Geist_Mono({
     subsets: ["latin"],
 });
 
+const siteUrl = env.NEXT_PUBLIC_SITE_URL || "https://www.clasnet.co.id";
+
 export const metadata: Metadata = {
-    metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL || "https://www.clasnet.co.id"),
-    title: "Clasnet - Arsitek Transformasi Digital & Inovasi IoT Indonesia",
+    metadataBase: new URL(siteUrl),
+    title: {
+        default: "Clasnet Group Banjarnegara - Transformasi Digital, IoT, CCTV & Prakerin SMK",
+        template: "%s | Clasnet Group Banjarnegara",
+    },
     description:
-        "Clasnet adalah perusahaan teknologi terdepan di Indonesia yang memposisikan diri sebagai Arsitek Transformasi Digital & Inovasi IoT.",
-    keywords:
-        "Clasnet, Transformasi Digital, IoT Indonesia, Orion CMS, Orion Versa, Smart Village, Sistem Informasi Desa",
-    authors: [{ name: "Clasnet" }],
+        "Clasnet Group Banjarnegara adalah perusahaan teknologi, software house, toko & jasa pasang CCTV Banjarnegara (Clasnet CCTV), inovasi IoT Orion Versa, serta tempat Prakerin / PKL SMK terpercaya di Banjarnegara.",
+    keywords: [
+        "clasnet",
+        "clasnet cctv",
+        "clasnet group",
+        "banjarnegara",
+        "banjarnegara cctv",
+        "toko cctv banjarnegara",
+        "pasang cctv banjarnegara",
+        "jasa cctv banjarnegara",
+        "service cctv banjarnegara",
+        "prakerin smk",
+        "prakerin clasnet",
+        "pkl clasnet",
+        "pkl banjarnegara",
+        "magang smk banjarnegara",
+        "tempat pkl tkj rpl banjarnegara",
+        "software house banjarnegara",
+        "jasa pembuatan website banjarnegara",
+        "konsultan it banjarnegara",
+        "orion versa",
+        "orion cms",
+        "iot indonesia",
+        "iot banjarnegara",
+        "smart village",
+        "sistem informasi desa",
+        "e-government banjarnegara",
+        "transformasi digital",
+    ],
+    authors: [{ name: "Clasnet Group", url: siteUrl }],
+    creator: "Clasnet Group",
+    publisher: "Clasnet Group",
+    category: "Technology",
+    alternates: {
+        canonical: "/",
+    },
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+            index: true,
+            follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+        },
+    },
     openGraph: {
-        title: "Clasnet - Arsitek Transformasi Digital & Inovasi IoT Indonesia",
-        description: "Clasnet adalah perusahaan teknologi terdepan di Indonesia yang memposisikan diri sebagai Arsitek Transformasi Digital & Inovasi IoT.",
+        title: "Clasnet Group Banjarnegara - Transformasi Digital, IoT, CCTV & Prakerin SMK",
+        description:
+            "Solusi transformasi digital, toko & jasa pemasangan CCTV Banjarnegara (Clasnet CCTV), inovasi IoT Orion Versa, dan program Prakerin / PKL SMK di Banjarnegara.",
         type: "website",
         locale: "id_ID",
-        url: "https://www.clasnet.co.id",
-        siteName: env.APP_NAME || "Clasnet",
+        url: siteUrl,
+        siteName: env.APP_NAME || "Clasnet Group",
         images: [
             {
                 url: "/favicon-512x512.png",
                 width: 512,
                 height: 512,
-                alt: "Clasnet Logo",
+                alt: "Clasnet Group Banjarnegara Logo",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Clasnet - Arsitek Transformasi Digital & Inovasi IoT Indonesia",
-        description: "Clasnet adalah perusahaan teknologi terdepan di Indonesia yang memposisikan diri sebagai Arsitek Transformasi Digital & Inovasi IoT.",
+        title: "Clasnet Group Banjarnegara - Transformasi Digital, IoT, CCTV & Prakerin SMK",
+        description:
+            "Solusi transformasi digital, toko & jasa pemasangan CCTV Banjarnegara (Clasnet CCTV), inovasi IoT Orion Versa, dan program Prakerin / PKL SMK di Banjarnegara.",
     },
     other: {
         "msapplication-TileColor": "#27262E",
@@ -81,9 +131,39 @@ export default function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        name: "Clasnet Group",
+        alternateName: ["Clasnet", "Clasnet CCTV", "Toko CCTV Banjarnegara"],
+        url: siteUrl,
+        logo: `${siteUrl}/favicon-512x512.png`,
+        description:
+            "Perusahaan teknologi, software house, toko & jasa pasang CCTV Banjarnegara (Clasnet CCTV), inovasi IoT Orion Versa, serta tempat Prakerin / PKL SMK di Banjarnegara.",
+        telephone: "+62-851-1704-1846",
+        address: {
+            "@type": "PostalAddress",
+            streetAddress: "Wangon",
+            addressLocality: "Banjarnegara",
+            addressRegion: "Jawa Tengah",
+            addressCountry: "ID",
+        },
+        areaServed: "Banjarnegara, Jawa Tengah, Indonesia",
+        sameAs: [
+            "https://clasnet.co.id",
+            "https://clasnet.id",
+            "https://cctv.clasnet.id",
+            "https://www.orionversa.com",
+        ],
+    };
+
     return (
         <html lang="id" suppressHydrationWarning>
             <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background`}>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                />
                 <div className="relative flex min-h-screen flex-col">
                     <Header />
                     <main className="flex-1 pt-16 md:pt-28">{children}</main>

@@ -5,8 +5,22 @@ import { Badge } from "@/components/ui/badge";
 import { getCCTVArticles } from "@/lib/fetchers";
 
 export const metadata = {
-    title: "Layanan CCTV | Clasnet",
-    description: "Layanan pemasangan, perbaikan, dan informasi terkait sistem keamanan CCTV dari Clasnet.",
+    title: "Clasnet CCTV - Toko & Jasa Pasang CCTV Banjarnegara",
+    description:
+        "Clasnet CCTV melayani penjualan, pemasangan, dan perbaikan CCTV di Banjarnegara. Toko CCTV Banjarnegara terpercaya dengan teknisi ahli, pengerjaan rapi, dan garansi resmi.",
+    keywords: [
+        "clasnet cctv",
+        "banjarnegara cctv",
+        "toko cctv banjarnegara",
+        "pasang cctv banjarnegara",
+        "jasa cctv banjarnegara",
+        "service cctv banjarnegara",
+        "harga paket cctv banjarnegara",
+        "clasnet group",
+    ],
+    alternates: {
+        canonical: "/cctv",
+    },
 };
 
 export default async function CCTVPage() {
